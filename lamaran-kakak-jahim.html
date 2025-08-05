@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proposal dari Erica 💌</title>
+  <style>
+     body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      text-align: center;
+      padding: 40px;
+      overflow: hidden;
+    }
+    .card {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .input, button, select {
+      font-size: 16px;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 80%;
+    }
+    .hidden {
+      display: none;
+    }
+    .heart {
+      position: absolute;
+      top: -30px;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+      color: #ff4d88;
+      z-index: 99;
+    }
+    @keyframes fall {
+      0% {transform: translateY(0) rotate(0);}
+      100% {transform: translateY(100vh) rotate(720deg); opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="qa">
+      <div class="question">
+  🥺 Erica-nya lagi malu kak, jadi aku dulu yang bantuin dia ya di sini 😳<br><br>
+  🌸 Siapa nama kakak nih?
+</div>
+      <input id="nameInput" class="input" type="text" placeholder="Tulis di sini..." />
+      <button class="input" onclick="checkName()">Lanjut</button>
+      <div id="warning" style="color: crimson; margin-top: 10px;"></div>
+    </div>
+    <button id="nextBtn" onclick="nextQuestion()" class="hidden">Lanjut ➡️</button>
+  </div>
+
+  <script>
+    const questions = [
+      { type: 'text', q: "🎁 Kalau bisa hangout sama erica dalam satu hari... kira-kira kakak mau kemana?" },
+      { type: 'select', q: "🌠 Kakak dikasih satu hari libur tanpa batas... kakak pilih yang mana?", options: ["Tidur sampe sore", "Jalan-jalan ke pantai", "Nonton film nonstop", "Hangout sama erica hihih"] },
+    { type: 'yesno', q: "🚀 Sekarang, pertanyaan paling penting:<br><strong style='font-size:1.1em;'>Will you be Erica's Kakak Jahim?</strong>" }
+    ];
+
+    let i = 0;
+    const qa = document.getElementById("qa");
+    const btn = document.getElementById("nextBtn");
+    let answers = [];
+
+    function checkName() {
+      const name = document.getElementById("nameInput").value.trim();
+      const warning = document.getElementById("warning");
+
+      if (name === "Ce Chloe") {
+        warning.innerText = "";
+        showQuestion(questions[i++]);
+        btn.classList.remove("hidden");
+      } else {
+        warning.innerText = "Ups, bukan kamu yang aku mau 🫣";
+      }
+    }
+
+    function nextQuestion() {
+      if (i > 0) saveAnswer();
+      if (i < questions.length) showQuestion(questions[i++]);
+      else {
+        btn.classList.add("hidden");
+        qa.innerHTML = "<h2>🎉 Makasih udah jawab semua! Semesta merestui hubungan adik kakak kalian xixi 😄</h2>";
+      }
+    }
+
+    function showQuestion(q) {
+      let html = `<div class="question">${q.q}</div>`;
+      if (q.type === 'text') {
+        html += `<input class="input" id="answer" type="text" />`;
+      } else if (q.type === 'select') {
+        html += `<select class="input" id="answer">` +
+          q.options.map(opt => `<option>${opt}</option>`).join("") +
+          `</select>`;
+      } else if (q.type === 'yesno') {
+        html += `
+          <button onclick="finalAnswer(true)" class="input" style="background:#ff86ab;color:white;">YES 💖</button><br>
+          <button onclick="finalAnswer(false)" class="input" style="background:#ccc;">No 😢</button>
+        `;
+        btn.classList.add("hidden");
+      }
+      qa.innerHTML = html;
+    }
+
+    function saveAnswer() {
+      const val = document.getElementById("answer")?.value || "(no answer)";
+      answers.push(val);
+    }
+
+    function finalAnswer(choice) {
+     if (choice) {
+  spawnHearts();
+  qa.innerHTML = `
+    <h2>💘 YAYYY!!! Kakak resmi jadi Kakak Jahim erica 😭❤️</h2>
+    <p style="margin-top: 1em; font-size: 1.1em;">🎉 Congratulations, Kakak!</p>
+    <p style="font-size: 1em; color: #555;">Makasih banyak udah buka dan jawab semuanya 🥺💗</p>
+    <p style="font-size: 0.95em; color: #888;">👋 Bye bye dulu yaa... nanti Erica kabarin langsung~</p>
+  `;
+} else {
+        // ulangi pertanyaan kalau nolak
+        qa.innerHTML = `
+          <div class="question">😢 Yahh.... masa sih enggak? Coba ulang lagi deh, nanti erica sedih...</div>
+          <button onclick="retryQuestion()" class="input" style="background:#ffb3c6;">Oke deh, ulangi pertanyaannya~ 😅</button>
+        `;
+      }
+    }
+
+    function retryQuestion() {
+      showQuestion(questions[questions.length - 1]); // ulang pertanyaan terakhir
+    }
+
+    function spawnHearts() {
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["💖", "💘", "💕", "❤️"][Math.floor(Math.random() * 4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+      }
+    }
+  </script>
+</body>
+</html>
